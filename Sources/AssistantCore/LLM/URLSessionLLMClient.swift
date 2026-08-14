@@ -1,3 +1,10 @@
+//
+//  URLSessionLLMClient.swift
+//  AINativeiOSAssistant
+//
+//  Created by 魏安 on 2026/8/14.
+//
+
 import Foundation
 
 #if canImport(FoundationNetworking)

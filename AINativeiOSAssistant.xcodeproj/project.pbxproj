@@ -9,8 +9,11 @@
 /* Begin PBXBuildFile section */
 		0D79D177D481508997BF2AE0 /* AI-Native-iOS-AssistantApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E70F9198AA9FE86E828EE68C /* AI-Native-iOS-AssistantApp.swift */; };
 		1776F8593ACCC928DA1C61C7 /* LLMRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1210A0FB998903F9FBFC271 /* LLMRequest.swift */; };
+		1CCF920F4489E00FC91D72A3 /* LLMProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B53D50F3A595A77242E5903 /* LLMProtocolTests.swift */; };
 		1EC3A28A280EC1DB8A5ABBE1 /* LLMClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3885ED90E9D37512B57334FA /* LLMClient.swift */; };
+		20BEE9FAE7430C154A4128CF /* LLMValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = A284501FA7B1182D854FD85D /* LLMValue.swift */; };
 		2AF511A3A622CCC6F2B56734 /* URLSessionLLMClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72E7A8049451A4421BFE5FE0 /* URLSessionLLMClient.swift */; };
+		3620784988F5BF7E28F2FF23 /* LLMTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC32D918C3927C744DBB7FA3 /* LLMTool.swift */; };
 		3CBF0BEA15FC44A2DEDF5E24 /* LLMResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5100FEE7A6BC90612A966F7D /* LLMResponse.swift */; };
 		4360250152E785D7B25DA849 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC643A7E8E671678C71EB5CE /* ContentView.swift */; };
 		4A18E630BCB015BDB67F0E61 /* AssistantCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 597CEA0451B177A1E174F3EA /* AssistantCore.framework */; };
@@ -21,6 +24,7 @@
 		C9ACABB5AB8AEDA895C5FBAD /* LLMMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF689660A122D19257E849B8 /* LLMMessage.swift */; };
 		CD85DA5361ECBA6A86797B04 /* AssistantCore.docc in Sources */ = {isa = PBXBuildFile; fileRef = 7D566C694A229DEE48207DBC /* AssistantCore.docc */; };
 		CF32CAB7FFE7034E0041AF18 /* LLMRequestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B9265F35EDC2DC33B72AB2 /* LLMRequestTests.swift */; };
+		DDF6E551FC7FE1A946E59BA9 /* LLMToolCall.swift in Sources */ = {isa = PBXBuildFile; fileRef = B184E479EA3DB90A9EA40856 /* LLMToolCall.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -66,6 +70,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		1B53D50F3A595A77242E5903 /* LLMProtocolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMProtocolTests.swift; sourceTree = "<group>"; };
 		2958B1AACFFD707BDAD9DEAB /* AssistantCoreTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AssistantCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3076EDFE70F78C70D27122ED /* DayOneRequestFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayOneRequestFactory.swift; sourceTree = "<group>"; };
 		3885ED90E9D37512B57334FA /* LLMClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMClient.swift; sourceTree = "<group>"; };
@@ -74,10 +79,13 @@
 		597CEA0451B177A1E174F3EA /* AssistantCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = AssistantCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		72E7A8049451A4421BFE5FE0 /* URLSessionLLMClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLSessionLLMClient.swift; sourceTree = "<group>"; };
 		7D566C694A229DEE48207DBC /* AssistantCore.docc */ = {isa = PBXFileReference; lastKnownFileType = folder.documentationcatalog; path = AssistantCore.docc; sourceTree = "<group>"; };
+		A284501FA7B1182D854FD85D /* LLMValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMValue.swift; sourceTree = "<group>"; };
+		B184E479EA3DB90A9EA40856 /* LLMToolCall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMToolCall.swift; sourceTree = "<group>"; };
 		CC643A7E8E671678C71EB5CE /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		E1210A0FB998903F9FBFC271 /* LLMRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMRequest.swift; sourceTree = "<group>"; };
 		E70F9198AA9FE86E828EE68C /* AI-Native-iOS-AssistantApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AI-Native-iOS-AssistantApp.swift"; sourceTree = "<group>"; };
 		F8B9265F35EDC2DC33B72AB2 /* LLMRequestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMRequestTests.swift; sourceTree = "<group>"; };
+		FC32D918C3927C744DBB7FA3 /* LLMTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMTool.swift; sourceTree = "<group>"; };
 		FF689660A122D19257E849B8 /* LLMMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMMessage.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -144,6 +152,9 @@
 				FF689660A122D19257E849B8 /* LLMMessage.swift */,
 				E1210A0FB998903F9FBFC271 /* LLMRequest.swift */,
 				5100FEE7A6BC90612A966F7D /* LLMResponse.swift */,
+				FC32D918C3927C744DBB7FA3 /* LLMTool.swift */,
+				B184E479EA3DB90A9EA40856 /* LLMToolCall.swift */,
+				A284501FA7B1182D854FD85D /* LLMValue.swift */,
 				72E7A8049451A4421BFE5FE0 /* URLSessionLLMClient.swift */,
 			);
 			path = LLM;
@@ -152,6 +163,7 @@
 		AE63A477A8B0F7C39F2DBE16 /* AssistantCoreTests */ = {
 			isa = PBXGroup;
 			children = (
+				1B53D50F3A595A77242E5903 /* LLMProtocolTests.swift */,
 				F8B9265F35EDC2DC33B72AB2 /* LLMRequestTests.swift */,
 			);
 			path = AssistantCoreTests;
@@ -288,6 +300,9 @@
 				C9ACABB5AB8AEDA895C5FBAD /* LLMMessage.swift in Sources */,
 				1776F8593ACCC928DA1C61C7 /* LLMRequest.swift in Sources */,
 				3CBF0BEA15FC44A2DEDF5E24 /* LLMResponse.swift in Sources */,
+				3620784988F5BF7E28F2FF23 /* LLMTool.swift in Sources */,
+				DDF6E551FC7FE1A946E59BA9 /* LLMToolCall.swift in Sources */,
+				20BEE9FAE7430C154A4128CF /* LLMValue.swift in Sources */,
 				2AF511A3A622CCC6F2B56734 /* URLSessionLLMClient.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -296,6 +311,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1CCF920F4489E00FC91D72A3 /* LLMProtocolTests.swift in Sources */,
 				CF32CAB7FFE7034E0041AF18 /* LLMRequestTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
