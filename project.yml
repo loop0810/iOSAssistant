@@ -1,0 +1,56 @@
+name: AINativeiOSAssistant
+options:
+  bundleIdPrefix: com.loop
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    DEVELOPMENT_TEAM: ""
+targets:
+  AssistantCore:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Sources/AssistantCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.loop.ainativeiosassistant.core
+        GENERATE_INFOPLIST_FILE: YES
+  AINativeiOSAssistant:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    dependencies:
+      - target: AssistantCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.loop.ainativeiosassistant
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+  AssistantCoreTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/AssistantCoreTests
+    dependencies:
+      - target: AssistantCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.loop.ainativeiosassistant.core-tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  AINativeiOSAssistant:
+    build:
+      targets:
+        AINativeiOSAssistant: all
+        AssistantCore: all
+    test:
+      targets:
+        - AssistantCoreTests
+  AssistantCoreDocs:
+    build:
+      targets:
+        AssistantCore: all

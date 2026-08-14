@@ -1,0 +1,20 @@
+.DS_Store
+build/
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcresult
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# Local learning notes. Keep these files on disk, but do not upload them.
+docs/
+
+# Local scratch and generated output directories.
+work/
+outputs/
+
+# Keep secrets out of the repository.
+.env
+*.secret
