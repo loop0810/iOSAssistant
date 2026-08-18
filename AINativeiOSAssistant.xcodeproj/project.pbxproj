@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -21,6 +21,10 @@
 		5364256167184C4C4DAED670 /* AssistantCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 597CEA0451B177A1E174F3EA /* AssistantCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		621FF353EAA2A452BBBBFE13 /* AssistantCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 597CEA0451B177A1E174F3EA /* AssistantCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		660792073B9DE411013A3F93 /* DayOneRequestFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3076EDFE70F78C70D27122ED /* DayOneRequestFactory.swift */; };
+		750AFAC6303010D9007A3B5C /* LLMChatRequestState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 750AFAC5303010D1007A3B5C /* LLMChatRequestState.swift */; };
+		750AFAC8303059FA007A3B5C /* LLMChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 750AFAC7303059F0007A3B5C /* LLMChatViewModel.swift */; };
+		750AFACA30306A78007A3B5C /* LLMChatViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 750AFAC930306A77007A3B5C /* LLMChatViewModelTests.swift */; };
+		750AFACC3030C274007A3B5C /* MockLLMClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 750AFACB3030C269007A3B5C /* MockLLMClient.swift */; };
 		C9ACABB5AB8AEDA895C5FBAD /* LLMMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF689660A122D19257E849B8 /* LLMMessage.swift */; };
 		CD85DA5361ECBA6A86797B04 /* AssistantCore.docc in Sources */ = {isa = PBXBuildFile; fileRef = 7D566C694A229DEE48207DBC /* AssistantCore.docc */; };
 		CF32CAB7FFE7034E0041AF18 /* LLMRequestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B9265F35EDC2DC33B72AB2 /* LLMRequestTests.swift */; };
@@ -78,6 +82,10 @@
 		53FBB86CE20937B11C4DE58C /* AINativeiOSAssistant.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AINativeiOSAssistant.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		597CEA0451B177A1E174F3EA /* AssistantCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = AssistantCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		72E7A8049451A4421BFE5FE0 /* URLSessionLLMClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLSessionLLMClient.swift; sourceTree = "<group>"; };
+		750AFAC5303010D1007A3B5C /* LLMChatRequestState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMChatRequestState.swift; sourceTree = "<group>"; };
+		750AFAC7303059F0007A3B5C /* LLMChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMChatViewModel.swift; sourceTree = "<group>"; };
+		750AFAC930306A77007A3B5C /* LLMChatViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMChatViewModelTests.swift; sourceTree = "<group>"; };
+		750AFACB3030C269007A3B5C /* MockLLMClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockLLMClient.swift; sourceTree = "<group>"; };
 		7D566C694A229DEE48207DBC /* AssistantCore.docc */ = {isa = PBXFileReference; lastKnownFileType = folder.documentationcatalog; path = AssistantCore.docc; sourceTree = "<group>"; };
 		A284501FA7B1182D854FD85D /* LLMValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMValue.swift; sourceTree = "<group>"; };
 		B184E479EA3DB90A9EA40856 /* LLMToolCall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMToolCall.swift; sourceTree = "<group>"; };
@@ -112,6 +120,7 @@
 		08AF73E419B7B8B3586ED439 /* Demo */ = {
 			isa = PBXGroup;
 			children = (
+				750AFACB3030C269007A3B5C /* MockLLMClient.swift */,
 				3076EDFE70F78C70D27122ED /* DayOneRequestFactory.swift */,
 			);
 			path = Demo;
@@ -148,6 +157,8 @@
 		64DCADE33BFD2132E5F60CD3 /* LLM */ = {
 			isa = PBXGroup;
 			children = (
+				750AFAC7303059F0007A3B5C /* LLMChatViewModel.swift */,
+				750AFAC5303010D1007A3B5C /* LLMChatRequestState.swift */,
 				3885ED90E9D37512B57334FA /* LLMClient.swift */,
 				FF689660A122D19257E849B8 /* LLMMessage.swift */,
 				E1210A0FB998903F9FBFC271 /* LLMRequest.swift */,
@@ -163,6 +174,7 @@
 		AE63A477A8B0F7C39F2DBE16 /* AssistantCoreTests */ = {
 			isa = PBXGroup;
 			children = (
+				750AFAC930306A77007A3B5C /* LLMChatViewModelTests.swift */,
 				1B53D50F3A595A77242E5903 /* LLMProtocolTests.swift */,
 				F8B9265F35EDC2DC33B72AB2 /* LLMRequestTests.swift */,
 			);
@@ -296,10 +308,13 @@
 			files = (
 				CD85DA5361ECBA6A86797B04 /* AssistantCore.docc in Sources */,
 				660792073B9DE411013A3F93 /* DayOneRequestFactory.swift in Sources */,
+				750AFAC8303059FA007A3B5C /* LLMChatViewModel.swift in Sources */,
 				1EC3A28A280EC1DB8A5ABBE1 /* LLMClient.swift in Sources */,
 				C9ACABB5AB8AEDA895C5FBAD /* LLMMessage.swift in Sources */,
 				1776F8593ACCC928DA1C61C7 /* LLMRequest.swift in Sources */,
 				3CBF0BEA15FC44A2DEDF5E24 /* LLMResponse.swift in Sources */,
+				750AFAC6303010D9007A3B5C /* LLMChatRequestState.swift in Sources */,
+				750AFACC3030C274007A3B5C /* MockLLMClient.swift in Sources */,
 				3620784988F5BF7E28F2FF23 /* LLMTool.swift in Sources */,
 				DDF6E551FC7FE1A946E59BA9 /* LLMToolCall.swift in Sources */,
 				20BEE9FAE7430C154A4128CF /* LLMValue.swift in Sources */,
@@ -313,6 +328,7 @@
 			files = (
 				1CCF920F4489E00FC91D72A3 /* LLMProtocolTests.swift in Sources */,
 				CF32CAB7FFE7034E0041AF18 /* LLMRequestTests.swift in Sources */,
+				750AFACA30306A78007A3B5C /* LLMChatViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

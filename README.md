@@ -16,9 +16,9 @@
 
 ## 当前进度
 
-**Day 1：从一次 API 请求理解 LLM 应用**
+**Day 4：非 Streaming 对话（进行中）**
 
-已建立请求模型、OpenAI-compatible JSON 请求/响应模型、URLSession 客户端和请求预览界面。尚未配置真实 Provider，也不会把 API Key 写入项目。
+Day 3 已完成请求/响应模型、Chat ViewModel、可控的 MockLLMClient、成功/失败/取消/重试流程和 SwiftUI Chat 页面。Day 4 正在把真实 `URLSessionLLMClient` 接入 Chat 流程，同时保持 Provider 配置隔离，不把 API Key 写入项目。
 
 ## 打开与验证
 
