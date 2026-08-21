@@ -38,12 +38,14 @@ public final class LLMChatViewModel: ObservableObject {
     @Published public private(set) var errorMessage: String?
 
     private let client: any LLMClient
+    private let model:String
     private var currentTask: Task<Void, Never>?
     private var activeRequestID: UUID?
     private var currentPrompt: String?
 
-    public init(client: any LLMClient = MockLLMClient()) {
+    public init(client: any LLMClient = MockLLMClient(), model:String = "replace-with-model-name") {
         self.client = client
+        self.model = model
     }
 
     public func send(prompt: String) {
@@ -59,7 +61,7 @@ public final class LLMChatViewModel: ObservableObject {
         }
 
         let requestID = UUID()
-        let request = DayOneRequestFactory.makeRequest(userText: trimmedPrompt)
+        let request = DayOneRequestFactory.makeRequest(userText: trimmedPrompt, model: model)
 
         currentPrompt = trimmedPrompt
         activeRequestID = requestID

@@ -6,15 +6,9 @@ struct ContentView: View {
     @StateObject private var viewModel: LLMChatViewModel
     // 使用 @State 管理视图自身的私有状态
     @State private var userText = ""
-    @State private var simulateFailure = false
-
-    private let mockClient: MockLLMClient
-
-    init() {
-        let client = MockLLMClient()
-        mockClient = client
+    init(client: any LLMClient, model: String) {
         _viewModel = StateObject(
-            wrappedValue: LLMChatViewModel(client: client)
+            wrappedValue: LLMChatViewModel(client: client, model: model)
         )
     }
 
@@ -27,7 +21,7 @@ struct ContentView: View {
                             ContentUnavailableView(
                                 "还没有消息",
                                 systemImage: "bubble.left.and.bubble.right",
-                                description: Text("输入问题，使用 Mock LLM 开始一次本地对话")
+                                description: Text("输入问题，开始一次非 Streaming 对话")
                             )
                             .frame(maxWidth: .infinity)
                         } else {
@@ -39,7 +33,7 @@ struct ContentView: View {
                         if case .sending = viewModel.state {
                             HStack(spacing: 8) {
                                 ProgressView()
-                                Text("Mock LLM 正在生成回答…")
+                                Text("LLM 正在生成回答…")
                                     .foregroundStyle(.secondary)
                             }
                             .padding(.horizontal)
@@ -62,9 +56,6 @@ struct ContentView: View {
                 Divider()
 
                 VStack(spacing: 8) {
-                    Toggle("模拟失败", isOn: $simulateFailure)
-                        .font(.footnote)
-
                     HStack(alignment: .bottom, spacing: 8) {
                         TextField("输入问题", text: $userText, axis: .vertical)
                             .textFieldStyle(.roundedBorder)
@@ -89,7 +80,7 @@ struct ContentView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Day 3 · Chat")
+            .navigationTitle("Day 4 · Chat")
         }
     }
 
@@ -113,25 +104,11 @@ struct ContentView: View {
 
     private func submit() {
         let prompt = userText
-        let behavior: MockLLMClient.Behavior = simulateFailure
-            ? .failure(.simulatedFailure)
-            : .success(MockLLMClient.defaultResponse)
-
-        Task { @MainActor in
-            await mockClient.setBehavior(behavior)
-            viewModel.send(prompt: prompt)
-            userText = ""
-        }
+        viewModel.send(prompt: prompt)
+        userText = ""
     }
 
     private func retry() {
-        let behavior: MockLLMClient.Behavior = simulateFailure
-            ? .failure(.simulatedFailure)
-            : .success(MockLLMClient.defaultResponse)
-
-        Task { @MainActor in
-            await mockClient.setBehavior(behavior)
-            viewModel.retry()
-        }
+        viewModel.retry()
     }
 }

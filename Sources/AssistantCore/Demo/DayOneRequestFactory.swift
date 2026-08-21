@@ -3,7 +3,7 @@ import Foundation
 public enum DayOneRequestFactory {
     public static func makeRequest(
         userText: String,
-        model: String = "replace-with-model-id"
+        model: String = "replace-with-model-name"
     ) -> LLMRequest {
         LLMRequest(
             model: model,

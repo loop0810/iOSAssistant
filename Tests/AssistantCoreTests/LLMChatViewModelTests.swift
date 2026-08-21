@@ -3,6 +3,20 @@ import XCTest
 
 @MainActor
 final class LLMChatViewModelTests: XCTestCase {
+    func testModelConfigIsUsedInRequest() async {
+        let recordingClient = RecordingLLMClient()
+        let viewModel = LLMChatViewModel(
+            client: recordingClient,
+            model: "configured-model"
+        )
+
+        viewModel.send(prompt: "测试模型配置")
+        await waitUntilRequestFinishes(viewModel)
+
+        let request = await recordingClient.lastRequest()
+        XCTAssertEqual(request?.model, "configured-model")
+    }
+
     func testInitialStateIsIdle() {
         let viewModel = LLMChatViewModel()
 
@@ -169,5 +183,18 @@ final class LLMChatViewModelTests: XCTestCase {
             }
         }
         XCTFail("Mock 请求没有在预期时间内结束")
+    }
+}
+
+private actor RecordingLLMClient: LLMClient {
+    private var requests: [LLMRequest] = []
+
+    func send(_ request: LLMRequest) async throws -> LLMResponse {
+        requests.append(request)
+        return MockLLMClient.defaultResponse
+    }
+
+    func lastRequest() -> LLMRequest? {
+        requests.last
     }
 }

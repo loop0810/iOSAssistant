@@ -8,6 +8,10 @@ xcuserdata/
 *.xcodeproj/project.xcworkspace/xcuserdata/
 *.xcodeproj/xcuserdata/
 
+# Never commit local or generated Xcode schemes.
+*.xcscheme
+.swiftpm/xcode/xcshareddata/
+
 # Local learning notes. Keep these files on disk, but do not upload them.
 docs/
 
